@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="es">
 <head>
@@ -65,6 +64,7 @@ h2{font:700 clamp(36px,5vw,62px)/1 var(--serif);letter-spacing:-2px;margin:0}
 .order-status{grid-column:1/-1;margin:0;font-size:12px;color:var(--olive);line-height:1.5;}
 @media(max-width:760px){.order-controls{grid-template-columns:1fr}.reserve-toggle{justify-self:start}.reservation-fields{grid-template-columns:1fr}.reservation-fields small{grid-column:auto}.day-card .day-top,.day-card>div:not(.day-top){margin-left:22px;margin-right:22px}.day-card .card-bottom{margin-bottom:22px}}
 
+.delivery-form{display:grid;gap:8px;padding:18px 0 22px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow:auto;max-height:42vh}.delivery-form h4{font:700 22px var(--serif);margin:0 0 6px}.delivery-form label{font-size:12px;font-weight:700;margin-top:4px}.delivery-form input,.delivery-form textarea{width:100%;font:inherit;font-size:14px;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:white;color:var(--ink)}.delivery-form textarea{resize:vertical}.payment-note{font-size:12px;line-height:1.5;color:var(--muted);margin:8px 0 0}.payment-note strong{color:var(--ink)}
 footer{padding:25px clamp(20px,5vw,76px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:11px;color:var(--muted)}
 @media(max-width:760px){.hero{grid-template-columns:1fr;min-height:620px;gap:35px;padding:34px 24px}.hero:before{background:linear-gradient(0deg,rgba(15,16,12,.9),rgba(15,16,12,.15)),url('https://images.pexels.com/photos/30635706/pexels-photo-30635706.jpeg?auto=compress&cs=tinysrgb&w=1000') center/cover}h1{letter-spacing:-3px}.hero-copy{justify-self:start;max-width:330px}.section-head{align-items:start;flex-direction:column}.price-note{text-align:left}.price-note strong{display:inline;margin-right:5px}.menu-grid{grid-template-columns:1fr;grid-auto-rows:auto}.day-card:nth-child(n){grid-column:auto;grid-row:auto;min-height:205px;padding:23px}.day-card.weekend{min-height:225px}main{padding-top:55px}footer{flex-direction:column}.cart-fab{right:16px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
@@ -77,6 +77,7 @@ footer{padding:25px clamp(20px,5vw,76px);border-top:1px solid var(--line);displa
     <button class="active" data-lang="es">ES</button><button data-lang="en">EN</button>
   </div>
 </header>
+
 <section class="hero">
   <div>
     <p class="eyebrow" data-i18n="eyebrow">Cocina casera · Menú semanal</p>
@@ -85,11 +86,13 @@ footer{padding:25px clamp(20px,5vw,76px);border-top:1px solid var(--line);displa
   </div>
   <p class="hero-copy" data-i18n="heroCopy">Platos preparados con ese sabor casero que convierte cualquier almuerzo en el mejor momento del día.</p>
 </section>
+
 <main>
   <div class="section-head">
     <div><p class="kicker" data-i18n="kicker">El menú de la semana</p><h2 data-i18n="title">¿Qué se cocina hoy?</h2></div>
     <div class="price-note"><strong>$15</strong><span data-i18n="priceLabel">cada almuerzo</span></div>
   </div>
+
   <section class="order-controls" aria-label="Opciones de pedido">
     <div class="order-mode-copy"><strong data-i18n="modeTitle">¿Lo quieres para otro día?</strong><span data-i18n="modeCopy">Activa la reserva y elige cuándo recibir tu almuerzo.</span></div>
     <button id="reservationToggle" class="reserve-toggle" type="button" aria-pressed="false" data-i18n="reserveButton">Reservar menú</button>
@@ -100,6 +103,7 @@ footer{padding:25px clamp(20px,5vw,76px);border-top:1px solid var(--line);displa
     </div>
     <p id="orderStatus" class="order-status" role="status"></p>
   </section>
+
   <section class="menu-grid" id="menu">
     <article class="day-card">
       <img class="food-photo" src="https://images.pexels.com/photos/30635706/pexels-photo-30635706.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Almuerzo casero de pollo, arroz y acompañamientos" loading="lazy" referrerpolicy="no-referrer">
@@ -108,6 +112,7 @@ footer{padding:25px clamp(20px,5vw,76px);border-top:1px solid var(--line);displa
       <div><h3 class="dish" data-i18n="monDish">Fajitas de pollo</h3><p class="description" data-i18n="monDesc">Arroz, fajitas de pollo, puré de papa y tostones de plátano.</p></div>
       <div class="card-bottom"><span class="price">$15</span><button class="add" data-item="monday" data-i18n="add">Agregar +</button></div>
     </article>
+
     <article class="day-card">
       <img class="food-photo" src="https://images.pexels.com/photos/17429509/pexels-photo-17429509.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Carne con arroz y verduras, comida casera" loading="lazy" referrerpolicy="no-referrer">
       <span class="availability" aria-live="polite"></span>
@@ -115,6 +120,7 @@ footer{padding:25px clamp(20px,5vw,76px);border-top:1px solid var(--line);displa
       <div><h3 class="dish" data-i18n="tueDish">Carne a la mexicana</h3><p class="description" data-i18n="tueDesc">Arroz, carne a la mexicana, tortillas o tostadas mexicanas y frijoles.</p></div>
       <div class="card-bottom"><span class="price">$15</span><button class="add" data-item="tuesday" data-i18n="add">Agregar +</button></div>
     </article>
+
     <article class="day-card">
       <img class="food-photo" src="https://images.pexels.com/photos/28246107/pexels-photo-28246107.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Pollo y arroz preparados en casa" loading="lazy" referrerpolicy="no-referrer">
       <span class="availability" aria-live="polite"></span>
@@ -122,6 +128,7 @@ footer{padding:25px clamp(20px,5vw,76px);border-top:1px solid var(--line);displa
       <div><h3 class="dish" data-i18n="wedDish">Pollo a la plancha</h3><p class="description" data-i18n="wedDesc">Arroz, pollo a la plancha, tostones de plátano y guacamole.</p></div>
       <div class="card-bottom"><span class="price">$15</span><button class="add" data-item="wednesday" data-i18n="add">Agregar +</button></div>
     </article>
+
     <article class="day-card">
       <img class="food-photo" src="https://images.pexels.com/photos/17429504/pexels-photo-17429504.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Arroz con carne y ensalada sencilla" loading="lazy" referrerpolicy="no-referrer">
       <span class="availability" aria-live="polite"></span>
@@ -129,6 +136,7 @@ footer{padding:25px clamp(20px,5vw,76px);border-top:1px solid var(--line);displa
       <div><h3 class="dish" data-i18n="thuDish">Milanesa de pollo</h3><p class="description" data-i18n="thuDesc">Arroz, milanesa de pollo, ensalada de papa y plátano maduro.</p></div>
       <div class="card-bottom"><span class="price">$15</span><button class="add" data-item="thursday" data-i18n="add">Agregar +</button></div>
     </article>
+
     <article class="day-card">
       <img class="food-photo" src="https://images.pexels.com/photos/29414984/pexels-photo-29414984.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Carne con arroz y ensalada de almuerzo" loading="lazy" referrerpolicy="no-referrer">
       <span class="availability" aria-live="polite"></span>
@@ -136,6 +144,7 @@ footer{padding:25px clamp(20px,5vw,76px);border-top:1px solid var(--line);displa
       <div><h3 class="dish" data-i18n="friDish">Carne encebollada</h3><p class="description" data-i18n="friDesc">Arroz y ensalada fresca de lechuga, tomate, cebolla y aguacate.</p></div>
       <div class="card-bottom"><span class="price">$15</span><button class="add" data-item="friday" data-i18n="add">Agregar +</button></div>
     </article>
+
     <article class="day-card weekend">
       <img class="food-photo" src="https://images.pexels.com/photos/8279586/pexels-photo-8279586.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Empanadas caseras sobre una bandeja" loading="lazy" referrerpolicy="no-referrer">
       <span class="availability" aria-live="polite"></span>
@@ -145,26 +154,201 @@ footer{padding:25px clamp(20px,5vw,76px);border-top:1px solid var(--line);displa
     </article>
   </section>
 </main>
+
 <footer><span>LAS DELICIAS DE PACHA</span><span data-i18n="footer">Menú sujeto a disponibilidad.</span></footer>
+
 <button class="cart-fab" id="openCart"><span data-i18n="cart">Mi pedido</span><span class="cart-count" id="count">0</span></button>
 <div class="overlay" id="overlay"></div>
+
 <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" aria-hidden="true">
   <div class="cart-head"><h3 data-i18n="cartTitle">Tu pedido</h3><button class="close" id="closeCart" aria-label="Close">×</button></div>
   <div class="cart-items" id="cartItems"><p class="empty" data-i18n="empty">Tu carrito está esperando algo rico.</p></div>
-  <div class="cart-footer"><div class="total"><span data-i18n="total">Total</span><strong id="total">$0</strong></div><button class="send" id="sendOrder" disabled data-i18n="send">Enviar pedido por WhatsApp</button><p class="fine" data-i18n="fine">Revisa tu pedido. Se abrirá WhatsApp con el mensaje listo para enviar.</p></div>
+
+  <section class="delivery-form" aria-label="Delivery information">
+    <h4 data-i18n="deliveryInfoTitle">Datos de entrega</h4>
+    <label for="receiverName" data-i18n="receiverLabel">Nombre de quien recibe</label>
+    <input id="receiverName" type="text" autocomplete="name" required maxlength="100" placeholder="Nombre completo">
+
+    <label for="receiverAddress" data-i18n="addressLabel">Dirección de entrega</label>
+    <input id="receiverAddress" type="text" autocomplete="street-address" required maxlength="180" placeholder="Calle, número, barrio...">
+
+    <label for="receiverPhone" data-i18n="phoneLabel">Número de contacto</label>
+    <input id="receiverPhone" type="tel" autocomplete="tel" required maxlength="35" placeholder="Teléfono">
+
+    <label for="deliveryNotes" data-i18n="notesLabel">Indicaciones (opcional)</label>
+    <textarea id="deliveryNotes" rows="2" maxlength="300" placeholder="Apartamento, referencia, etc."></textarea>
+
+    <p class="payment-note"><strong data-i18n="paymentLabel">Método de pago:</strong> <span data-i18n="paymentValue">Se acuerda por WhatsApp.</span></p>
+  </section>
+
+  <div class="cart-footer">
+    <div class="total"><span data-i18n="total">Total</span><strong id="total">$0</strong></div>
+    <button class="send" id="sendOrder" disabled data-i18n="send">Enviar pedido por WhatsApp</button>
+    <p class="fine" data-i18n="fine">Revisa tu pedido. Se abrirá WhatsApp con el mensaje listo para enviar.</p>
+  </div>
 </aside>
+
 <div class="toast" id="toast" role="status"></div>
+
 <script>
 const PHONE = "18288101362"; // WhatsApp en formato internacional: 1 + número de 10 dígitos.
 const prices = {monday:15,tuesday:15,wednesday:15,thursday:15,friday:15,empanadas:15};
+
 const translations = {
-es:{eyebrow:"Cocina casera · Menú semanal",heroTitle:"Sabor de<br>casa, cada día.",heroNote:"Un almuerzo diferente de lunes a viernes",heroCopy:"Platos preparados con ese sabor casero que convierte cualquier almuerzo en el mejor momento del día.",kicker:"El menú de la semana",title:"¿Qué se cocina hoy?",priceLabel:"cada almuerzo",mon:"Lunes",monDish:"Fajitas de pollo",monDesc:"Arroz, fajitas de pollo, puré de papa y tostones de plátano.",tue:"Martes",tueDish:"Carne a la mexicana",tueDesc:"Arroz, carne a la mexicana, tortillas o tostadas mexicanas y frijoles.",wed:"Miércoles",wedDish:"Pollo a la plancha",wedDesc:"Arroz, pollo a la plancha, tostones de plátano y guacamole.",thu:"Jueves",thuDish:"Milanesa de pollo",thuDesc:"Arroz, milanesa de pollo, ensalada de papa y plátano maduro.",fri:"Viernes",friDish:"Carne encebollada",friDesc:"Arroz y ensalada fresca de lechuga, tomate, cebolla y aguacate.",weekend:"Fines de semana",empDish:"Empanadas",empDesc:"Un antojo para compartir. Paquete de 8 unidades.",add:"Agregar +",footer:"Menú sujeto a disponibilidad.",modeTitle:"¿Lo quieres para otro día?",modeCopy:"Activa la reserva y elige cuándo recibir tu almuerzo.",reserveButton:"Reservar menú",reserveActive:"Modo reserva activado · selecciona una fecha y el menú de ese día.",deliveryLabel:"Fecha de entrega a domicilio",deliveryHelp:"Elige una fecha futura. Se habilitará el menú correspondiente a ese día.",todayAvailable:"Pedido disponible hoy",lockedLabel:"Disponible el {day}",chooseDate:"Elige una fecha de entrega para reservar.",dateMismatch:"La fecha elegida corresponde a {day}. Para reservar este plato, selecciona una fecha de {menuDay}.",pastDate:"La reserva debe ser para una fecha futura.",reserveOrder:"RESERVA A DOMICILIO",orderType:"PEDIDO",deliveryLine:"Fecha de entrega",homeDelivery:"Entrega a domicilio · confirmar dirección por WhatsApp",cart:"Mi pedido",cartTitle:"Tu pedido",empty:"Tu carrito está esperando algo rico.",total:"Total",send:"Enviar pedido por WhatsApp",fine:"Revisa tu pedido. Se abrirá WhatsApp con el mensaje listo para enviar.",added:"Agregado al pedido",remove:"Quitar",unit:"unidad",units:"unidades",order:"¡Hola! Quiero realizar este pedido:",orderTitle:"MI PEDIDO",subtotal:"Total"},
-en:{eyebrow:"Homestyle cooking · Weekly menu",heroTitle:"A taste of<br>home, every day.",heroNote:"A different lunch from Monday to Friday",heroCopy:"Homestyle dishes made with the kind of flavor that turns lunch into the best part of the day.",kicker:"This week's menu",title:"What's cooking today?",priceLabel:"each lunch",mon:"Monday",monDish:"Chicken fajitas",monDesc:"Rice, chicken fajitas, mashed potatoes and fried plantain slices.",tue:"Tuesday",tueDish:"Mexican-style beef",tueDesc:"Rice, Mexican-style beef, tortillas or tostadas, and beans.",wed:"Wednesday",wedDish:"Grilled chicken",wedDesc:"Rice, grilled chicken, fried plantain slices and guacamole.",thu:"Thursday",thuDish:"Chicken milanese",thuDesc:"Rice, chicken milanese, potato salad and sweet plantain.",fri:"Friday",friDish:"Beef with onions",friDesc:"Rice and a fresh salad of lettuce, tomato, onion and avocado.",weekend:"Weekends",empDish:"Empanadas",empDesc:"A little something to share. Pack of 8.",add:"Add +",footer:"Menu subject to availability.",modeTitle:"Would you like it on another day?",modeCopy:"Turn on reservations and choose when your lunch should arrive.",reserveButton:"Reserve a menu",reserveActive:"Reservation mode · choose a date and its matching menu.",deliveryLabel:"Home delivery date",deliveryHelp:"Choose a future date. The matching menu will become orderable.",todayAvailable:"Available to order today",lockedLabel:"Available on {day}",chooseDate:"Choose a delivery date to reserve.",dateMismatch:"The selected date is {day}. Choose a {menuDay} date to reserve this meal.",pastDate:"Reservations must be for a future date.",reserveOrder:"HOME DELIVERY RESERVATION",orderType:"ORDER",deliveryLine:"Delivery date",homeDelivery:"Home delivery · confirm address on WhatsApp",cart:"My order",cartTitle:"Your order",empty:"Your cart is waiting for something delicious.",total:"Total",send:"Send order on WhatsApp",fine:"Review your order. WhatsApp will open with your message ready to send.",added:"Added to your order",remove:"Remove",unit:"item",units:"items",order:"Hello! I'd like to place this order:",orderTitle:"MY ORDER",subtotal:"Total"}
+es:{
+eyebrow:"Cocina casera · Menú semanal",
+heroTitle:"Sabor de<br>casa, cada día.",
+heroNote:"Un almuerzo diferente de lunes a viernes",
+heroCopy:"Platos preparados con ese sabor casero que convierte cualquier almuerzo en el mejor momento del día.",
+kicker:"El menú de la semana",
+title:"¿Qué se cocina hoy?",
+priceLabel:"cada almuerzo",
+mon:"Lunes",
+monDish:"Fajitas de pollo",
+monDesc:"Arroz, fajitas de pollo, puré de papa y tostones de plátano.",
+tue:"Martes",
+tueDish:"Carne a la mexicana",
+tueDesc:"Arroz, carne a la mexicana, tortillas o tostadas mexicanas y frijoles.",
+wed:"Miércoles",
+wedDish:"Pollo a la plancha",
+wedDesc:"Arroz, pollo a la plancha, tostones de plátano y guacamole.",
+thu:"Jueves",
+thuDish:"Milanesa de pollo",
+thuDesc:"Arroz, milanesa de pollo, ensalada de papa y plátano maduro.",
+fri:"Viernes",
+friDish:"Carne encebollada",
+friDesc:"Arroz y ensalada fresca de lechuga, tomate, cebolla y aguacate.",
+weekend:"Fines de semana",
+empDish:"Empanadas",
+empDesc:"Un antojo para compartir. Paquete de 8 unidades.",
+add:"Agregar +",
+footer:"Menú sujeto a disponibilidad.",
+modeTitle:"¿Lo quieres para otro día?",
+modeCopy:"Activa la reserva y elige cuándo recibir tu almuerzo.",
+reserveButton:"Reservar menú",
+reserveActive:"Modo reserva activado · selecciona una fecha y el menú de ese día.",
+deliveryLabel:"Fecha de entrega a domicilio",
+deliveryHelp:"Elige una fecha futura. Se habilitará el menú correspondiente a ese día.",
+todayAvailable:"Pedido disponible hoy",
+lockedLabel:"Disponible el {day}",
+chooseDate:"Elige una fecha de entrega para reservar.",
+dateMismatch:"La fecha elegida corresponde a {day}. Para reservar este plato, selecciona una fecha de {menuDay}.",
+pastDate:"La reserva debe ser para una fecha futura.",
+reserveOrder:"RESERVA A DOMICILIO",
+orderType:"PEDIDO",
+deliveryLine:"Fecha de entrega",
+homeDelivery:"Entrega a domicilio · confirmar dirección por WhatsApp",
+cart:"Mi pedido",
+cartTitle:"Tu pedido",
+empty:"Tu carrito está esperando algo rico.",
+total:"Total",
+send:"Enviar pedido por WhatsApp",
+fine:"Revisa tu pedido. Se abrirá WhatsApp con el mensaje listo para enviar.",
+added:"Agregado al pedido",
+remove:"Quitar",
+unit:"unidad",
+units:"unidades",
+order:"¡Hola! Quiero realizar este pedido:",
+orderTitle:"MI PEDIDO",
+subtotal:"Total",
+deliveryInfoTitle:"Datos de entrega",
+receiverLabel:"Nombre de quien recibe",
+addressLabel:"Dirección de entrega",
+phoneLabel:"Número de contacto",
+notesLabel:"Indicaciones (opcional)",
+paymentLabel:"Método de pago:",
+paymentValue:"Se acuerda por WhatsApp.",
+requiredDelivery:"Completa nombre, dirección y teléfono para continuar.",
+namePlaceholder:"Nombre completo",
+addressPlaceholder:"Calle, número, barrio...",
+phonePlaceholder:"Teléfono",
+notesPlaceholder:"Apartamento, referencia, etc."
+},
+en:{
+eyebrow:"Homestyle cooking · Weekly menu",
+heroTitle:"A taste of<br>home, every day.",
+heroNote:"A different lunch from Monday to Friday",
+heroCopy:"Homestyle dishes made with the kind of flavor that turns lunch into the best part of the day.",
+kicker:"This week's menu",
+title:"What's cooking today?",
+priceLabel:"each lunch",
+mon:"Monday",
+monDish:"Chicken fajitas",
+monDesc:"Rice, chicken fajitas, mashed potatoes and fried plantain slices.",
+tue:"Tuesday",
+tueDish:"Mexican-style beef",
+tueDesc:"Rice, Mexican-style beef, tortillas or tostadas, and beans.",
+wed:"Wednesday",
+wedDish:"Grilled chicken",
+wedDesc:"Rice, grilled chicken, fried plantain slices and guacamole.",
+thu:"Thursday",
+thuDish:"Chicken milanese",
+thuDesc:"Rice, chicken milanese, potato salad and sweet plantain.",
+fri:"Friday",
+friDish:"Beef with onions",
+friDesc:"Rice and a fresh salad of lettuce, tomato, onion and avocado.",
+weekend:"Weekends",
+empDish:"Empanadas",
+empDesc:"A little something to share. Pack of 8.",
+add:"Add +",
+footer:"Menu subject to availability.",
+modeTitle:"Would you like it on another day?",
+modeCopy:"Turn on reservations and choose when your lunch should arrive.",
+reserveButton:"Reserve a menu",
+reserveActive:"Reservation mode · choose a date and its matching menu.",
+deliveryLabel:"Home delivery date",
+deliveryHelp:"Choose a future date. The matching menu will become orderable.",
+todayAvailable:"Available to order today",
+lockedLabel:"Available on {day}",
+chooseDate:"Choose a delivery date to reserve.",
+dateMismatch:"The selected date is {day}. Choose a {menuDay} date to reserve this meal.",
+pastDate:"Reservations must be for a future date.",
+reserveOrder:"HOME DELIVERY RESERVATION",
+orderType:"ORDER",
+deliveryLine:"Delivery date",
+homeDelivery:"Home delivery · confirm address on WhatsApp",
+cart:"My order",
+cartTitle:"Your order",
+empty:"Your cart is waiting for something delicious.",
+total:"Total",
+send:"Send order on WhatsApp",
+fine:"Review your order. WhatsApp will open with your message ready to send.",
+added:"Added to your order",
+remove:"Remove",
+unit:"item",
+units:"items",
+order:"Hello! I'd like to place this order:",
+orderTitle:"MY ORDER",
+subtotal:"Total",
+deliveryInfoTitle:"Delivery details",
+receiverLabel:"Recipient name",
+addressLabel:"Delivery address",
+phoneLabel:"Contact phone number",
+notesLabel:"Delivery instructions (optional)",
+paymentLabel:"Payment method:",
+paymentValue:"To be agreed on WhatsApp.",
+requiredDelivery:"Please enter the recipient name, delivery address, and phone number to continue.",
+namePlaceholder:"Full name",
+addressPlaceholder:"Street, number, neighborhood...",
+phonePlaceholder:"Phone number",
+notesPlaceholder:"Apartment, landmark, etc."
+}
 };
-const names = {monday:"monDish",tuesday:"tueDish",wednesday:"wedDish",thursday:"thuDish",friday:"friDish",empanadas:"empDish"};
+
+const names = {
+monday:"monDish",
+tuesday:"tueDish",
+wednesday:"wedDish",
+thursday:"thuDish",
+friday:"friDish",
+empanadas:"empDish"
+};
+
 let cart = {}, lang = "es";
 const $ = s => document.querySelector(s);
+
 function money(n){return "$"+n;}
+
 function renderCart(){
  const entries=Object.entries(cart).filter(([,q])=>q>0);
  const count=entries.reduce((s,[,q])=>s+q,0);
@@ -172,34 +356,101 @@ function renderCart(){
  $("#total").textContent=money(entries.reduce((s,[id,q])=>s+prices[id]*q,0));
  $("#sendOrder").disabled=!count;
  $("#cartItems").innerHTML="";
- if(!count){const p=document.createElement("p");p.className="empty";p.textContent=translations[lang].empty;$("#cartItems").append(p);return;}
+
+ if(!count){
+  const p=document.createElement("p");
+  p.className="empty";
+  p.textContent=translations[lang].empty;
+  $("#cartItems").append(p);
+  return;
+ }
+
  entries.forEach(([id,q])=>{
-  const row=document.createElement("div");row.className="cart-item";
-  const info=document.createElement("div");const title=document.createElement("strong");title.textContent=translations[lang][names[id]];
-  const small=document.createElement("small");small.textContent=money(prices[id])+" · "+q+" "+(q===1?translations[lang].unit:translations[lang].units);
+  const row=document.createElement("div");
+  row.className="cart-item";
+
+  const info=document.createElement("div");
+  const title=document.createElement("strong");
+  title.textContent=translations[lang][names[id]];
+
+  const small=document.createElement("small");
+  small.textContent=money(prices[id])+" · "+q+" "+(q===1?translations[lang].unit:translations[lang].units);
   info.append(title,small);
-  const qty=document.createElement("div");qty.className="qty";
-  const minus=document.createElement("button");minus.textContent="−";minus.setAttribute("aria-label","Decrease quantity");
-  const num=document.createElement("span");num.textContent=q;
-  const plus=document.createElement("button");plus.textContent="+";plus.setAttribute("aria-label","Increase quantity");
-  minus.onclick=()=>{cart[id]--;if(cart[id]<=0)delete cart[id];renderCart()};
-  plus.onclick=()=>{cart[id]++;renderCart()};
-  qty.append(minus,num,plus);row.append(info,qty);$("#cartItems").append(row);
+
+  const qty=document.createElement("div");
+  qty.className="qty";
+
+  const minus=document.createElement("button");
+  minus.textContent="−";
+  minus.setAttribute("aria-label","Decrease quantity");
+
+  const num=document.createElement("span");
+  num.textContent=q;
+
+  const plus=document.createElement("button");
+  plus.textContent="+";
+  plus.setAttribute("aria-label","Increase quantity");
+
+  minus.onclick=()=>{
+   cart[id]--;
+   if(cart[id]<=0)delete cart[id];
+   renderCart();
+  };
+
+  plus.onclick=()=>{
+   cart[id]++;
+   renderCart();
+  };
+
+  qty.append(minus,num,plus);
+  row.append(info,qty);
+  $("#cartItems").append(row);
  });
 }
+
 function setLang(next){
- lang=next;document.documentElement.lang=lang;
- document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key])el.innerHTML=translations[lang][key]});
- document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+ lang=next;
+ document.documentElement.lang=lang;
+
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(translations[lang][key])el.innerHTML=translations[lang][key];
+ });
+
+ document.querySelectorAll(".lang button").forEach(b=>
+  b.classList.toggle("active",b.dataset.lang===lang)
+ );
+
+ $("#receiverName").placeholder=translations[lang].namePlaceholder;
+ $("#receiverAddress").placeholder=translations[lang].addressPlaceholder;
+ $("#receiverPhone").placeholder=translations[lang].phonePlaceholder;
+ $("#deliveryNotes").placeholder=translations[lang].notesPlaceholder;
+
  renderCart();
 }
-function openCart(){ $("#overlay").classList.add("open");$("#cartPanel").classList.add("open");$("#cartPanel").setAttribute("aria-hidden","false");}
-function closeCart(){ $("#overlay").classList.remove("open");$("#cartPanel").classList.remove("open");$("#cartPanel").setAttribute("aria-hidden","true");}
-document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+
+function openCart(){
+ $("#overlay").classList.add("open");
+ $("#cartPanel").classList.add("open");
+ $("#cartPanel").setAttribute("aria-hidden","false");
+}
+
+function closeCart(){
+ $("#overlay").classList.remove("open");
+ $("#cartPanel").classList.remove("open");
+ $("#cartPanel").setAttribute("aria-hidden","true");
+}
+
+document.querySelectorAll(".lang button").forEach(b=>
+ b.addEventListener("click",()=>setLang(b.dataset.lang))
+);
+
 document.querySelectorAll(".add").forEach(b=>b.addEventListener("click",()=>{
  const id=b.dataset.item;
+
  if(reservationMode){
   const selected=weekdayForInput(deliveryInput.value);
+
   if(selected===null||!itemDays[id].includes(selected)){
    $("#orderStatus").textContent=translations[lang].dateMismatch
     .replace("{day}",selected===null?"":dayNames[lang][selected])
@@ -207,70 +458,244 @@ document.querySelectorAll(".add").forEach(b=>b.addEventListener("click",()=>{
    return;
   }
  }
+
  cart[id]=(cart[id]||0)+1;
  renderCart();
+
  $("#toast").textContent=translations[lang].added;
  $("#toast").classList.add("show");
  setTimeout(()=>$("#toast").classList.remove("show"),1300);
 }));
-$("#openCart").onclick=openCart;$("#closeCart").onclick=closeCart;$("#overlay").onclick=closeCart;
-const itemDays={monday:[1],tuesday:[2],wednesday:[3],thursday:[4],friday:[5],empanadas:[0,6]};
+
+$("#openCart").onclick=openCart;
+$("#closeCart").onclick=closeCart;
+$("#overlay").onclick=closeCart;
+
+const itemDays={
+ monday:[1],
+ tuesday:[2],
+ wednesday:[3],
+ thursday:[4],
+ friday:[5],
+ empanadas:[0,6]
+};
+
 const dayKeys={0:"sun",1:"mon",2:"tue",3:"wed",4:"thu",5:"fri",6:"sat"};
-const dayNames={es:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]};
+
+const dayNames={
+ es:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],
+ en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
+};
+
 let reservationMode=false;
 const deliveryInput=$("#deliveryDate");
-function dateFromInput(value){if(!value)return null;const [y,m,d]=value.split("-").map(Number);return new Date(y,m-1,d,12);}
-function dateString(date){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return `${y}-${m}-${d}`;}
-function weekdayForInput(value){const d=dateFromInput(value);return d?d.getDay():null;}
-function nextDateForDay(days){const now=new Date();now.setHours(0,0,0,0);for(let n=1;n<=8;n++){const d=new Date(now);d.setDate(now.getDate()+n);if(days.includes(d.getDay()))return dateString(d);}return "";}
-function displayDate(value){const d=dateFromInput(value);return d?d.toLocaleDateString(lang==="es"?"es-ES":"en-US",{weekday:"long",day:"numeric",month:"long"}):"";}
-function itemDayLabel(id){const day=itemDays[id][0];return dayNames[lang][day];}
+
+function dateFromInput(value){
+ if(!value)return null;
+ const [y,m,d]=value.split("-").map(Number);
+ return new Date(y,m-1,d,12);
+}
+
+function dateString(date){
+ const y=date.getFullYear();
+ const m=String(date.getMonth()+1).padStart(2,"0");
+ const d=String(date.getDate()).padStart(2,"0");
+ return `${y}-${m}-${d}`;
+}
+
+function weekdayForInput(value){
+ const d=dateFromInput(value);
+ return d?d.getDay():null;
+}
+
+function nextDateForDay(days){
+ const now=new Date();
+ now.setHours(0,0,0,0);
+
+ for(let n=1;n<=8;n++){
+  const d=new Date(now);
+  d.setDate(now.getDate()+n);
+  if(days.includes(d.getDay()))return dateString(d);
+ }
+
+ return "";
+}
+
+function displayDate(value){
+ const d=dateFromInput(value);
+ return d?d.toLocaleDateString(lang==="es"?"es-ES":"en-US",{
+  weekday:"long",
+  day:"numeric",
+  month:"long"
+ }):"";
+}
+
+function itemDayLabel(id){
+ const day=itemDays[id][0];
+ return dayNames[lang][day];
+}
+
 function refreshAvailability(){
- const today=new Date().getDay(),selected=weekdayForInput(deliveryInput.value);
+ const today=new Date().getDay();
+ const selected=weekdayForInput(deliveryInput.value);
+
  document.querySelectorAll(".add").forEach(btn=>{
-  const id=btn.dataset.item,card=btn.closest(".day-card"),days=itemDays[id],status=card.querySelector(".availability");
-  const todayAllowed=days.includes(today),reservationAllowed=reservationMode&&selected!==null&&days.includes(selected);
+  const id=btn.dataset.item;
+  const card=btn.closest(".day-card");
+  const days=itemDays[id];
+  const status=card.querySelector(".availability");
+
+  const todayAllowed=days.includes(today);
+  const reservationAllowed=reservationMode&&selected!==null&&days.includes(selected);
   const enabled=reservationMode?reservationAllowed:todayAllowed;
+
   btn.disabled=!enabled;
   card.classList.toggle("locked",!enabled);
   card.classList.toggle("reservation-open",reservationAllowed);
-  if(reservationMode){status.textContent=selected===null?translations[lang].chooseDate:(reservationAllowed?`${translations[lang].deliveryLine}: ${displayDate(deliveryInput.value)}`:translations[lang].dateMismatch.replace("{day}",dayNames[lang][selected]).replace("{menuDay}",itemDayLabel(id)));}
-  else status.textContent=todayAllowed?translations[lang].todayAvailable:translations[lang].lockedLabel.replace("{day}",itemDayLabel(id));
+
+  if(reservationMode){
+   status.textContent=selected===null
+    ?translations[lang].chooseDate
+    :(reservationAllowed
+      ?`${translations[lang].deliveryLine}: ${displayDate(deliveryInput.value)}`
+      :translations[lang].dateMismatch
+        .replace("{day}",dayNames[lang][selected])
+        .replace("{menuDay}",itemDayLabel(id)));
+  }else{
+   status.textContent=todayAllowed
+    ?translations[lang].todayAvailable
+    :translations[lang].lockedLabel.replace("{day}",itemDayLabel(id));
+  }
  });
 }
+
 function setReservationMode(on){
- reservationMode=on;$("#reservationToggle").setAttribute("aria-pressed",String(on));$("#reservationToggle").textContent=on?(lang==="es"?"Salir de reserva":"Exit reservation"):translations[lang].reserveButton;
+ reservationMode=on;
+
+ $("#reservationToggle").setAttribute("aria-pressed",String(on));
+ $("#reservationToggle").textContent=on
+  ?(lang==="es"?"Salir de reserva":"Exit reservation")
+  :translations[lang].reserveButton;
+
  $("#reservationFields").hidden=!on;
- if(on){const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);deliveryInput.min=dateString(tomorrow);if(!deliveryInput.value||deliveryInput.value<deliveryInput.min)deliveryInput.value=dateString(tomorrow);$("#orderStatus").textContent=translations[lang].reserveActive;}
- else{$("#orderStatus").textContent="";}
+
+ if(on){
+  const tomorrow=new Date();
+  tomorrow.setDate(tomorrow.getDate()+1);
+  deliveryInput.min=dateString(tomorrow);
+
+  if(!deliveryInput.value||deliveryInput.value<deliveryInput.min){
+   deliveryInput.value=dateString(tomorrow);
+  }
+
+  $("#orderStatus").textContent=translations[lang].reserveActive;
+ }else{
+  $("#orderStatus").textContent="";
+ }
+
  refreshAvailability();
 }
+
 $("#reservationToggle").addEventListener("click",()=>setReservationMode(!reservationMode));
+
 deliveryInput.addEventListener("change",()=>{
  if(!reservationMode)return;
- if(deliveryInput.value<deliveryInput.min){deliveryInput.value=deliveryInput.min;$("#orderStatus").textContent=translations[lang].pastDate;}
+
+ if(deliveryInput.value<deliveryInput.min){
+  deliveryInput.value=deliveryInput.min;
+  $("#orderStatus").textContent=translations[lang].pastDate;
+ }
+
  if(Object.keys(cart).length){
   const selected=weekdayForInput(deliveryInput.value);
   const stillValid=Object.keys(cart).every(id=>itemDays[id].includes(selected));
+
   if(!stillValid){
-   cart={};renderCart();
+   cart={};
+   renderCart();
+
    $("#orderStatus").textContent=lang==="es"
     ?"La fecha cambió y el menú ya no coincide. Se vació el carrito."
     :"The date changed and the menu no longer matches. The cart was cleared.";
   }
  }
+
  refreshAvailability();
 });
-$("#sendOrder").onclick=()=>{
- const entries=Object.entries(cart).filter(([,q])=>q>0);if(!entries.length)return;
- const t=translations[lang],lines=entries.map(([id,q])=>`• ${q} × ${t[names[id]]} - ${money(prices[id]*q)}`),total=entries.reduce((s,[id,q])=>s+prices[id]*q,0);
- const message=reservationMode?[t.order,"",t.reserveOrder,`${t.deliveryLine}: ${displayDate(deliveryInput.value)}`,t.homeDelivery,"",...lines,"",`${t.subtotal}: ${money(total)}`].join("\n"):[t.order,"",t.orderTitle,...lines,"",`${t.subtotal}: ${money(total)}`].join("\n");
- window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(message),"_blank","noopener");
-};
-const oldSetLang=setLang;
-setLang=function(next){oldSetLang(next);if(reservationMode){$("#reservationToggle").textContent=lang==="es"?"Salir de reserva":"Exit reservation";$("#orderStatus").textContent=translations[lang].reserveActive;}refreshAvailability();};
-refreshAvailability();
 
+$("#sendOrder").onclick=()=>{
+ const entries=Object.entries(cart).filter(([,q])=>q>0);
+ if(!entries.length)return;
+
+ const receiverName=$("#receiverName").value.trim();
+ const receiverAddress=$("#receiverAddress").value.trim();
+ const receiverPhone=$("#receiverPhone").value.trim();
+ const deliveryNotes=$("#deliveryNotes").value.trim();
+
+ if(!receiverName||!receiverAddress||!receiverPhone){
+  alert(translations[lang].requiredDelivery);
+
+  (!receiverName
+   ?$("#receiverName")
+   :!receiverAddress
+    ?$("#receiverAddress")
+    :$("#receiverPhone")
+  ).focus();
+
+  return;
+ }
+
+ const t=translations[lang];
+
+ const lines=entries.map(([id,q])=>
+  `• ${q} × ${t[names[id]]} - ${money(prices[id]*q)}`
+ );
+
+ const total=entries.reduce((sum,[id,q])=>sum+prices[id]*q,0);
+
+ const message=[
+  t.order,
+  "",
+  reservationMode?t.reserveOrder:t.orderTitle,
+  ...(reservationMode?[`${t.deliveryLine}: ${displayDate(deliveryInput.value)}`]:[]),
+  "",
+  t.deliveryInfoTitle,
+  `${t.receiverLabel}: ${receiverName}`,
+  `${t.addressLabel}: ${receiverAddress}`,
+  `${t.phoneLabel}: ${receiverPhone}`,
+  ...(deliveryNotes?[`${t.notesLabel}: ${deliveryNotes}`]:[]),
+  `${t.paymentLabel} ${t.paymentValue}`,
+  "",
+  ...lines,
+  "",
+  `${t.subtotal}: ${money(total)}`
+ ].join("\n");
+
+ window.open(
+  "https://wa.me/"+PHONE+"?text="+encodeURIComponent(message),
+  "_blank",
+  "noopener"
+ );
+};
+
+const oldSetLang=setLang;
+
+setLang=function(next){
+ oldSetLang(next);
+
+ if(reservationMode){
+  $("#reservationToggle").textContent=lang==="es"
+   ?"Salir de reserva"
+   :"Exit reservation";
+
+  $("#orderStatus").textContent=translations[lang].reserveActive;
+ }
+
+ refreshAvailability();
+};
+
+refreshAvailability();
+setLang(lang);
 renderCart();
 </script>
 </body>
